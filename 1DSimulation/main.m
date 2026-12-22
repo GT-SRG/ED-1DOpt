@@ -35,8 +35,8 @@ function main()
     concConcIn   = params.concIn      ; 
     concDilIn    = params.concIn      ; 
 
-    molConcIn    = flowConcIn*concConcIn ;
-    molDilIn     = flowDilIn*concDilIn   ;
+    % molConcIn    = flowConcIn*concConcIn ;
+    % molDilIn     = flowDilIn*concDilIn   ;
     
 
     % Initial guess for current density
@@ -44,8 +44,9 @@ function main()
     % independent variable 
     zspan    = linspace(0,memLength,300);
     % Guess for initial condition of state variables
-    initCond = [concConcIn; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; concConcIn; concConcIn; concDilIn; concDilIn];
-    initCond = [3000; concConcIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; 3000; 3000; concDilIn; concDilIn];
+    % initCond = [concConcIn; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; concConcIn; concConcIn; concDilIn; concDilIn];
+    % initCond = [3000; concConcIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; 3000; 3000; concDilIn; concDilIn];
+    [initCond, fixFlags] = getInitialConditions();
 
     % Guess for initial condition of differential variables
     D0       = zeros(12,1);    
@@ -70,8 +71,9 @@ function main()
                %     % initCond(3) = 0;
                % end
                % calling decic function for computing consistent initial conditions
-               [W0_new, D0_new]           = decic(fun,0,initCond, [1;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
+               % [W0_new, D0_new]           = decic(fun,0,initCond, [1;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
                % [W0_new, D0_new, resNorm] = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);              
+               [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
                % updating the initial slope with new value
                opt              = odeset(opt,'InitialSlope', D0_new,'RelTol',1e-6,'AbsTol',1e-8);
                % solving the 1-D model with ode15i
@@ -91,7 +93,8 @@ function main()
                fun                        = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPairCal);
                % calling decic function for computing consistent initial conditions
                % [W0_new, D0_new]           = decic(fun,0,initCond, [1;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
-               [W0_new, D0_new]           = decic(fun,0,initCond, [0;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
+               % [W0_new, D0_new]           = decic(fun,0,initCond, [0;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
+               [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
                % event function to check if current density exceeds limiting value
                % eventFcn                   = @(z,y,yp) limCurrDensCrossOver(z, y, yp);
                % updating the initial slope with new value
@@ -113,7 +116,8 @@ function main()
                % calling getModelEqsRHS function
                fun                     = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPairCal);
                % calling decic function for computing consistent initial conditions
-               [W0_new, D0_new]        = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
+               % [W0_new, D0_new]        = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
+               [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
                % event function to check if current density exceeds limiting value
                eventFcn                = @(z,y,yp) limCurrDensCrossOver(z, y, yp);
                % updating the initial slope with new value

@@ -59,7 +59,7 @@ function [RHS] = getModelEqsRHS(z, stateVar, diffVar, algVar)
     densWater     = params.densWater     ;     % Density of Water (kg/m3)
 
     % Get Interfacial concentrations 
-    iLim = getInterfaceConcs(concConc, concDil, flowConc, flowDil, concConcIntCEM, concConcIntAEM, concDilIntCEM, concDilIntAEM, currDens);
+    % iLim = getInterfaceConcs(concConc, concDil, flowConc, flowDil, concConcIntCEM, concConcIntAEM, concDilIntCEM, concDilIntAEM, currDens);
 
     % Get total salt flux
     [~, ~, ~, saltFluxTotal] = getSaltFluxes(concConcIntCEM, concConcIntAEM, concDilIntCEM, concDilIntAEM, currDens);
@@ -88,13 +88,27 @@ function [RHS] = getModelEqsRHS(z, stateVar, diffVar, algVar)
     % Computation of total current from current density (i(x))
     RHS(6)  = dcurr - currDens*memWidth;
 
-    RHS(7)  = concConcIntCEM - concConc*(1 + currDens/iLim(1)) ; 
+    % RHS(7)  = concConcIntCEM - concConc*(1 + currDens/iLim(1)) ; 
+    % 
+    % RHS(8)  = concConcIntAEM - concConc*(1 + currDens/iLim(2)) ; 
+    % 
+    % RHS(9)  = concDilIntCEM  - concDil *(1 - currDens/iLim(3)) ; 
+    % 
+    % RHS(10) = concDilIntAEM  - concDil *(1 - currDens/iLim(4)) ;
 
-    RHS(8)  = concConcIntAEM - concConc*(1 + currDens/iLim(2)) ; 
-    
-    RHS(9)  = concDilIntCEM  - concDil *(1 - currDens/iLim(3)) ; 
-    
-    RHS(10) = concDilIntAEM  - concDil *(1 - currDens/iLim(4)) ;
+    toggleIntConc = params.toggleIntConc;
+    if toggleIntConc == 1
+        iLim    = getInterfaceConcs(concConc, concDil, flowConc, flowDil, concConcIntCEM, concConcIntAEM, concDilIntCEM, concDilIntAEM, currDens);
+        RHS(7)  = concConcIntCEM - concConc*(1 + currDens/iLim(1));
+        RHS(8)  = concConcIntAEM - concConc*(1 + currDens/iLim(2));
+        RHS(9)  = concDilIntCEM  - concDil *(1 - currDens/iLim(3));
+        RHS(10) = concDilIntAEM  - concDil *(1 - currDens/iLim(4));
+    else
+        RHS(7)  = concConcIntCEM - concConc;
+        RHS(8)  = concConcIntAEM - concConc;
+        RHS(9)  = concDilIntCEM  - concDil;
+        RHS(10) = concDilIntAEM  - concDil;
+    end
 
     RHS(11) = dmolConc - dflowConc*concConc - flowConc*dconcConc;
 

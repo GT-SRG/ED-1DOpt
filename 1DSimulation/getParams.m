@@ -120,7 +120,7 @@ function [params] = getParams()
     params.toggleOsm      = 1  ; % Boolean to turn off the osmotic coefficient correlations
     params.toggleAct      = 1  ; % Boolean to turn off the activity coefficient correlations
     params.toggleEqCond   = 1  ; % Boolean to turn off the equivalent conductivity correlations
-    params.toggleIntConc  = 1  ; % Boolean to turn off the interfacial concentration computations (Concentration Polarization)
+    params.toggleIntConc  = 0  ; % Boolean to turn off the interfacial concentration computations (Concentration Polarization)
 
 
 

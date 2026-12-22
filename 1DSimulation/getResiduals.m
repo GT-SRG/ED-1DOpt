@@ -43,7 +43,8 @@ function res = getResiduals(voltCellPairCal, mode)
        fun                        = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPairCal);
        % Guess for initial condition of state variables
        % initCond = [concConcIn; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; concConcIn; concConcIn; concDilIn; concDilIn];
-       initCond = [3000; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; 3000; 3000; concDilIn; concDilIn];
+       % initCond = [3000; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; 3000; 3000; concDilIn; concDilIn];
+       [initCond, fixFlags] = getInitialConditions();
        % Guess for initial condition of differential variables
        D0                         = zeros(12, 1);  
        % independent variable 
@@ -52,7 +53,8 @@ function res = getResiduals(voltCellPairCal, mode)
        opt                        = odeset('InitialSlope', D0,'RelTol',1e-6,'AbsTol',1e-8);
        % calling decic function for computing consistent initial conditions
        % [W0_new, D0_new]           = decic(fun, 0, initCond, [1;1;1;1;1;1;0;1;0;0;0;0], D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt); 
-       [W0_new, D0_new]           = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, zeros(12, 1), opt); 
+       % [W0_new, D0_new]           = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, zeros(12, 1), opt); 
+       [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
        % event function to check if current density exceeds limiting value 
        % eventFcn                   = @(z, y, yp) limCurrDensCrossOver(z, y, yp);
        % updating the initial slope with new value
@@ -68,8 +70,9 @@ function res = getResiduals(voltCellPairCal, mode)
        % calling getModelEqsRHS function
        fun              = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPairCal);
        % Guess for initial condition of state variables
-       initCond = [concConcIn; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; concConcIn; concConcIn; concDilIn; concDilIn];
-       initCond = [3000; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; 3000; 3000; concDilIn; concDilIn];  
+       % initCond = [concConcIn; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; concConcIn; concConcIn; concDilIn; concDilIn];
+       % initCond = [3000; concDilIn; flowConcIn; flowDilIn; molConcIn; molDilIn; iInitGuess; 0; 3000; 3000; concDilIn; concDilIn];  
+       [initCond, fixFlags] = getInitialConditions();
        % Guess for initial condition of differential variables
        D0               = ones(12,1);  
        % independent variable 
