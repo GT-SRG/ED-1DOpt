@@ -62,17 +62,7 @@ function main()
                voltCellPair     = voltCellPair; 
                
                % calling getModelEqsRHS function
-               fun              = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPair);
-               % if feedSplit == 0
-               %     yGuess  = initCond;   % your vector of 12 guesses
-               %     ypGuess = zeros(12,1);
-               %     extraVar = 0;
-               %     [initCond, D0, xVar] = computeInitialConditions(yGuess, ypGuess, extraVar);
-               %     % initCond(3) = 0;
-               % end
-               % calling decic function for computing consistent initial conditions
-               % [W0_new, D0_new]           = decic(fun,0,initCond, [1;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
-               % [W0_new, D0_new, resNorm] = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);              
+               fun              = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPair);      
                [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
                % updating the initial slope with new value
                opt              = odeset(opt,'InitialSlope', D0_new,'RelTol',1e-6,'AbsTol',1e-8);
@@ -88,19 +78,15 @@ function main()
                convergOptions             = optimset('TolX',1e-6,'TolFun', 1e-8);
                % Using fminsearch to find the actual value of cell pair voltage that matches the target current
                [voltCellPairCal, fVal]    = fminsearch(res, voltCellPairGuess, convergOptions);
-               % [voltCellPairCal, fVal]    = fsolve(res, voltCellPairGuess, convergOptions);
                % calling getModelEqsRHS function
                fun                        = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPairCal);
                % calling decic function for computing consistent initial conditions
-               % [W0_new, D0_new]           = decic(fun,0,initCond, [1;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
-               % [W0_new, D0_new]           = decic(fun,0,initCond, [0;1;1;1;1;1;0;1;0;0;0;0],D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
                [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
                % event function to check if current density exceeds limiting value
                % eventFcn                   = @(z,y,yp) limCurrDensCrossOver(z, y, yp);
                % updating the initial slope with new value
-               opt                        = odeset(opt,'InitialSlope', D0_new,'RelTol',1e-6,'AbsTol',1e-8);%,'Events', eventFcn);
+               opt                        = odeset(opt,'InitialSlope', D0_new,'RelTol',1e-6,'AbsTol',1e-8);
                % solving the 1-D model with ode15i
-               % [z, stateVars, te, ye, ie] = ode15i(fun,zspan,W0_new,D0_new,opt);
                [z, stateVars] = ode15i(fun,zspan,W0_new,D0_new,opt);
 
 
@@ -116,12 +102,9 @@ function main()
                % calling getModelEqsRHS function
                fun                     = @(z, stateVar, diffVar) getModelEqsRHS(z, stateVar, diffVar, voltCellPairCal);
                % calling decic function for computing consistent initial conditions
-               % [W0_new, D0_new]        = decic(fun, 0, initCond, [0;1;1;1;1;1;0;1;0;0;0;0], D0, [0;0;0;0;0;0;0;0;0;0;0;0], opt);
                [W0_new, D0_new] = decic(fun, 0, initCond, fixFlags, D0, zeros(12,1), opt);
                % event function to check if current density exceeds limiting value
-               eventFcn                = @(z,y,yp) limCurrDensCrossOver(z, y, yp);
-               % updating the initial slope with new value
-               opt                     = odeset(opt,'InitialSlope', D0_new,'RelTol',1e-6,'AbsTol',1e-8,'Events', eventFcn);
+               opt                     = odeset(opt,'InitialSlope', D0_new,'RelTol',1e-6,'AbsTol',1e-8,'Events');
                % solving the 1-D model with ode15i
                [z, stateVars]          = ode15i(fun,zspan,W0_new,D0_new,opt);
 
@@ -136,29 +119,68 @@ function main()
         currDensProfile = real(stateVars(:,7));                   
         currProfile     = real(stateVars(:,8));
         
-        % % Find average flow velocity and Reynolds numbers
-        % [uConc, uDil, ReConc, ReDil, ~, ~, ~, ~, ~, ~] = getDimLessNumbers(mean(flowConcProfile/(numCells*24*1000)), mean(flowDilProfile/(numCells*24*1000)));
-        % 
-        % % Friction factors from Reynolds numbers
-        % fConc = 1400/ReConc;
-        % fDil  = 104.5/ReDil^0.37;
-        % 
-        % % Pressure drop 
-        % presDropConc = 0.5*fConc*densWater*uConc^2*memLength/equivDiaConc;   % unit is Pa
-        % presDropDil  = 0.5*fDil *densWater*uDil ^2*memLength/equivDiaDil ;   % unit is Pa
-        % 
-        % % get the calculated cell-pair voltage
-        % if mode == 1
-        %     voltCP = voltCellPair;
-        % elseif mode == 2 || mode == 3
-        %        voltCP = voltCellPairCal;
-        % end
-        % 
-        % % compute the total voltage
-        % voltTot = voltCP*numCells + resistBlank*currEnd/(memLength*memWidth);
-        % 
-        % % compute power in kW (= watts from electricity needed + pumping the fluid)
-        % power = (voltTot*currEnd + (presDropConc*uConc + presDropDil*uDil)/((60*60)^3))/1000; 
+        % ---- Power and cost (same equations as the 0-D model, Eqs. 48-59) ----
+        thicknessConc = params.thicknessConc;  thicknessDil = params.thicknessDil;
+        visWater      = params.visWater;
+        rE  = 0.08147;  tau = 2.21e8;                    % $/kWh, s
+        A   = memLength*memWidth;                        % area per cell pair (m2)
+
+        if mode == 1
+            voltCP = voltCellPair;
+        else
+            voltCP = voltCellPairCal;
+        end
+        currEnd = stateVars(end,8);                      % A
+
+        % Average flows per cell pair, (in + out)/2, m3/s
+        qC = 0.5*(stateVars(1,3) + stateVars(end,3))/3600;
+        qD = 0.5*(stateVars(1,4) + stateVars(end,4))/3600;
+
+        uConc = qC/(memWidth*thicknessConc);   uDil = qD/(memWidth*thicknessDil);
+        ReConc = 2*densWater*uConc*thicknessConc/visWater;
+        ReDil  = 2*densWater*uDil *thicknessDil /visWater;
+        if ReConc < 61, fConc = 1400/ReConc; else, fConc = 104.5/ReConc^0.37; end
+        if ReDil  < 61, fDil  = 1400/ReDil;  else, fDil  = 104.5/ReDil^0.37;  end
+
+        presDropConc = densWater*fConc*memLength*uConc^2/(4*thicknessConc);   % Pa
+        presDropDil  = densWater*fDil *memLength*uDil ^2/(4*thicknessDil);    % Pa
+
+        voltTot   = voltCP*numCells + resistBlank*currEnd/A;
+        powerElec = voltTot*currEnd;                                          % W
+        powerPump = (presDropConc*qC + presDropDil*qD)*numCells;              % W
+        power     = (powerElec + powerPump)/1000;                             % kW
+
+        capex = 6800*A + 200*numCells*A;
+        opex  = 2.778e-7*rE*tau*(powerElec + powerPump);
+        vCout = stateVars(end,3)*numCells/3600;                               % m3/s
+        tonsN = 1e-6*vCout*stateVars(end,1)*tau*molWtNitrogen;
+        cost  = (capex + opex)/tonsN;                                         % $/t-N
+
+        fprintf('C_C(L)=%.4f wt%%N  C_D(L)=%.4f wt%%N  I=%.3f A  Vtot=%.2f V  P=%.3f kW  cost=%.2f $/t-N\n', ...
+            stateVars(end,1)*molWtNitrogen/1e4, stateVars(end,2)*molWtNitrogen/1e4, currEnd, voltTot, power, cost);
+
+        % ---------------- Arrays to copy into Excel ----------------
+        convWt = molWtNitrogen/1e4;                         % mol/m3 -> wt% N
+        % Profiles: z (m), C_C (wt% N), C_D (wt% N), v_C (L/day), i (A/m2)
+        profileArray = [z(:), real(stateVars(:,1))*convWt, real(stateVars(:,2))*convWt, ...
+            real(stateVars(:,3))*numCells*24*1000, real(stateVars(:,7))];
+
+        % Balance checks (per cell pair; relative residuals)
+        massRes  = abs(stateVars(end,3) + stateVars(end,4) - (flowConcIn + flowDilIn)) / (flowConcIn + flowDilIn);
+        nitroRes = abs(stateVars(end,3)*stateVars(end,1) + stateVars(end,4)*stateVars(end,2) ...
+            - (flowConcIn + flowDilIn)*concConcIn) / ((flowConcIn + flowDilIn)*concConcIn);
+        % Drift in n = vC along the channel (relative to the outlet molar flow)
+        nvcDrift = max(abs(stateVars(:,5) - stateVars(:,3).*stateVars(:,1))) / abs(stateVars(end,5));
+
+        if mode == 1, fValOut = NaN; else, fValOut = fVal; end
+
+        % Summary: S_feed, C_C(0), C_C(L), C_D(L), I(L), Vcp, fVal, Vtot, P(kW), cost, massRes, nitroRes, nvcDrift
+        summaryRow = [feedSplit, stateVars(1,1)*convWt, stateVars(end,1)*convWt, stateVars(end,2)*convWt, ...
+            currEnd, voltCP, fValOut, voltTot, power, cost, massRes, nitroRes, nvcDrift];
+
+        disp('summaryRow columns: S_feed | C_C(0) | C_C(L) | C_D(L) | I | Vcp | fVal | Vtot | P(kW) | cost | massRes | nitroRes | nvcDrift');
+        disp(summaryRow);
+
         % 
         % Array = [z'; concConcProfile'; concDilProfile'; flowConcProfile'; flowDilProfile'; currDensProfile'; currProfile'];
     end

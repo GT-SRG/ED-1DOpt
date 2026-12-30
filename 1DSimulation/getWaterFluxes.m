@@ -37,8 +37,8 @@ function [eosmWaterFlux, osmWaterFluxAEM, osmWaterFluxCEM, waterFluxTotal] = get
     eosmWaterFlux   = waterTrans*saltFluxTotal*molWtWater/densWater;  
     
     % Osmotic Water flux across AEM & CEM (m3/m2 hr)
-    osmWaterFluxCEM  = waterPermCEM*vantHoffCoeff*temp*RinBar*(osmConcCEM*concConcIntCEM - osmDilAEM*concDilIntCEM);  
-    osmWaterFluxAEM  = waterPermAEM*vantHoffCoeff*temp*RinBar*(osmConcAEM*concConcIntAEM - osmDilCEM*concDilIntAEM);  
+    osmWaterFluxCEM  = waterPermCEM*vantHoffCoeff*temp*RinBar*(osmConcCEM*concConcIntCEM - osmDilCEM*concDilIntCEM);  
+    osmWaterFluxAEM  = waterPermAEM*vantHoffCoeff*temp*RinBar*(osmConcAEM*concConcIntAEM - osmDilAEM*concDilIntAEM);  
 
     
     % Total Water flux (m3/m2 hr)

@@ -33,8 +33,8 @@ function [condFlux, diffFluxCEM, diffFluxAEM, saltFluxTotal] = getSaltFluxes(con
     condFlux      = (transCEM - (1 - transAEM))*currDens/F*3600;   
     
     % Diffusive salt flux across AEM & CEM and total (mol/m2 hr)
-    diffFluxCEM   = -diffCEM/thicknessAEM*(concConcIntCEM - concDilIntCEM)*3600;
-    diffFluxAEM   = -diffAEM/thicknessCEM*(concConcIntAEM - concDilIntAEM)*3600;  
+    diffFluxCEM   = -diffCEM/thicknessCEM*(concConcIntCEM - concDilIntCEM)*3600;
+    diffFluxAEM   = -diffAEM/thicknessAEM*(concConcIntAEM - concDilIntAEM)*3600;  
     
     diffFluxTotal   = diffFluxAEM + diffFluxCEM;
     

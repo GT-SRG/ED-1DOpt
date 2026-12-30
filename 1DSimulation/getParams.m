@@ -36,18 +36,92 @@ function [params] = getParams()
     % params.curr          = 33.57826989816379    ;      % Current (A)
     % 
     % 3.3 wt% N data
-    params.memWidth      = 0.018799994277805793   ;      % Membrane Width  (m) 
-    params.memLength     = 3.615477110372237      ;      % Membrane Length (m) 
+    params.memWidth      = 0.03354007187147791   ;      % Membrane Width  (m) 
+    params.memLength     = 3.818851391612411      ;      % Membrane Length (m) 
     params.thicknessConc = 0.001                  ;      % Thickness of concentrate channel (m)
     params.thicknessDil  = 0.001                  ;      % Thickness of dilute      channel (m)  
     params.feedSplit     = 0                      ;      % Feed split deciding flow to both channels
-    params.voltCellPair  = 1.0032078927322154     ;      % Cell-Pair voltage specification (V)
-    params.voltTotal     = 501.60478988904543     ;      % Total voltage specification (V)
-    params.currDens      = 496.4020366241406      ;      % Current Density (A/m2)
-    params.curr          = 33.74091750819198      ;      % Current (A)
+    params.voltCellPair  = 0.5925382505177997     ;      % Cell-Pair voltage specification (V)
+    params.voltTotal     = 296.269968780121     ;      % Total voltage specification (V)
+    params.currDens      = 263.42637587251477      ;      % Current Density (A/m2)
+    params.curr          = 33.74084884895079      ;      % Current (A)
 
+    % Paper1's 2.9 wt% N data
+    % params.memWidth      = 0.060191520502864346   ;      % Membrane Width  (m) 
+    % params.memLength     = 3.5155755734645275     ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                  ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                  ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 0.0007458635487785699  ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.41742062836525307    ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 208.7111621292853      ;      % Total voltage specification (V)
+    % params.currDens      = 160.28643587945643     ;      % Current Density (A/m2)
+    % params.curr          = 33.917866351053334     ;      % Current (A)
+    
+    % Paper1's 3.3 wt% N data
+    % params.memWidth      = 0.03354148243919475    ;      % Membrane Width  (m) 
+    % params.memLength     = 3.8187548392103356     ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                  ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                  ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 10^-5                      ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.592531977677207      ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 296.2668323601821      ;      % Total voltage specification (V)
+    % params.currDens      = 263.4220693479856      ;      % Current Density (A/m2)
+    % params.curr          = 33.74086314293782      ;      % Current (A)
 
-
+    % paper1's 0.2 wt% N data
+    % params.memWidth      = 0.036178374551991854      ;      % Membrane Width  (m) 
+    % params.memLength     = 2.7544621898894666        ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                     ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                     ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 00.5946471050282403       ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.3453904842190711        ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 172.6955797361645         ;      % Total voltage specification (V)
+    % params.currDens      = 135.5223169552519         ;      % Current Density (A/m2)
+    % params.curr          = 13.505065158177969        ;      % Current (A)
+    
+    % paper1's 1 wt% N data
+    % params.memWidth      = 0.05895984580006412      ;      % Membrane Width  (m) 
+    % params.memLength     = 3.4636473893129254        ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                     ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                     ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 0.07686738631168476       ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.3735915496663834        ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 186.7965482015567         ;      % Total voltage specification (V)
+    % params.currDens      = 151.4803787731994         ;      % Current Density (A/m2)
+    % params.curr          = 30.934734600194265        ;
+    
+    % paper1's 2 wt% N data
+    % params.memWidth      = 0.06063615069863246      ;      % Membrane Width  (m) 
+    % params.memLength     = 3.474013996490751        ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                     ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                     ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 0.020322985406781794       ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.39951527634286        ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 199.7584644515302         ;      % Total voltage specification (V)
+    % params.currDens      = 156.90041682747497         ;      % Current Density (A/m2)
+    % params.curr          = 33.051204008032464        ;      % Current (A)
+    
+    % paper1's 2.9 wt% N data
+    % params.memWidth      = 0.060191520502864346      ;      % Membrane Width  (m) 
+    % params.memLength     = 3.5155755734645275        ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                     ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                     ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 0.0007458635487785699       ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.41742062836525307        ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 208.7111621292853         ;      % Total voltage specification (V)
+    % params.currDens      = 160.28643587945643         ;      % Current Density (A/m2)
+    % params.curr          = 33.917866351053334        ;      % Current (A)
+    
+    % paper1's 3.3 wt% N data
+    % params.memWidth      = 0.03354148243919475      ;      % Membrane Width  (m) 
+    % params.memLength     = 3.8187548392103356        ;      % Membrane Length (m) 
+    % params.thicknessConc = 0.001                     ;      % Thickness of concentrate channel (m)
+    % params.thicknessDil  = 0.001                     ;      % Thickness of dilute      channel (m)  
+    % params.feedSplit     = 0                  ;      % Feed split deciding flow to both channels
+    % params.voltCellPair  = 0.592531977677207        ;      % Cell-Pair voltage specification (V)
+    % params.voltTotal     = 296.2668323601821         ;      % Total voltage specification (V)
+    % params.currDens      = 263.4220693479856         ;      % Current Density (A/m2)
+    % params.curr          = 33.74086314293782        ;      % Current (A)
 
     % Constants
     params.F             = 96485      ;     % Fardays constant (C/mol)
@@ -120,7 +194,7 @@ function [params] = getParams()
     params.toggleOsm      = 1  ; % Boolean to turn off the osmotic coefficient correlations
     params.toggleAct      = 1  ; % Boolean to turn off the activity coefficient correlations
     params.toggleEqCond   = 1  ; % Boolean to turn off the equivalent conductivity correlations
-    params.toggleIntConc  = 0  ; % Boolean to turn off the interfacial concentration computations (Concentration Polarization)
+    params.toggleIntConc  = 1  ; % Boolean to turn off the interfacial concentration computations (Concentration Polarization)
 
 
 

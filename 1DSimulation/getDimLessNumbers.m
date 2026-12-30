@@ -38,28 +38,22 @@ function [uConc, uDil, ReConc, ReDil, ScConc, ScDil, ShConcCEM, ShConcAEM, ShDil
     % Get total water flux
     [~, ~, ~, waterFluxTotal] = getWaterFluxes(concConcIntCEM, concConcIntAEM, concDilIntCEM, concDilIntAEM, currDens, saltFluxTotal);
 
-    % Flow velocity in the concentrate and dilute channel
-    uConc = (flowConc + (memLength*memWidth*molWtAmmonia*saltFluxTotal/densWater) + (memLength*memWidth*waterFluxTotal))/memWidth/thicknessConc/3600; % 3600 is used because flow is in m3/hr
-    uDil  = flowDil/memWidth/thicknessDil/3600; % 3600 is used because flow is in m3/hr
-    
-    % Reynolds numbers in the concentrate and dilute channel
-    ReConc = 2*densWater*uConc*thicknessConc/visWater;   
-    ReDil  = 2*densWater*uDil *thicknessDil /visWater;   
-    
-    % Schmidt numbers in the concentrate and dilute channel
+    % Flow velocity (m/s); concentrate velocity regularized with transmembrane flux, Eq. (velocity regularization)
+    uConc = (flowConc + memLength*memWidth*molWtAmmonia*saltFluxTotal/densWater + memLength*memWidth*waterFluxTotal)/memWidth/thicknessConc/3600;
+    uDil  = flowDil/memWidth/thicknessDil/3600;
+
+    ReConc = 2*densWater*uConc*thicknessConc/visWater;
+    ReDil  = 2*densWater*uDil *thicknessDil /visWater;
+
     ScConc = visWater/(densWater*diffConc);
     ScDil  = visWater/(densWater*diffDil );
     
-    % Sherwood numbers in the interfaces of both membranes and fluids
-    ShConcCEM = 0.29 * (ScConc^0.33 * ReConc^0.5);
-    ShConcAEM = 0.29 * (ScConc^0.33 * ReConc^0.5);
-    ShDilCEM  = 0.29 * (ScDil ^0.33 * ReDil ^0.5);
-    ShDilAEM  = 0.29 * (ScDil ^0.33 * ReDil ^0.5);
+    ShConcCEM = 0.29*(ScConc^0.33*ReConc^0.5);
+    ShDilCEM  = 0.29*(ScDil ^0.33*ReDil ^0.5);
     
-    if ShConcAEM < 1
-        ShConcAEM = 1;
-        ShConcCEM = 1;
-    end
+    % Truncated reference used in Sec. 2.3: raw velocity with ShConcCEM = max(ShConcCEM, 4)
+    ShConcAEM = ShConcCEM;
+    ShDilAEM  = ShDilCEM;
 
 end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
