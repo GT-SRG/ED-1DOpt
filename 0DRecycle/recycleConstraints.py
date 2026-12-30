@@ -39,5 +39,5 @@ def recycleConstraints(m):
     m.flowInDilute         = pyo.Expression(expr = (1 - m.flowSplit)*m.flowIn/m.numCells)
 
     # concentrate inlet is computed based on the zero/non-zero flowInConcentrate
-    m.concInConcentrate    = pyo.Param(initialize = m.concConcIn)   
+    m.concInConcentrate    = pyo.Expression(expr = m.concConcIn) 
     m.concInDilute         = pyo.Expression(expr = m.concIn)
