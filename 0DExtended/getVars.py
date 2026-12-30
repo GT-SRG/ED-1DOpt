@@ -26,7 +26,7 @@ def getVars(m, x):
     m.concOutDiluteND          = pyo.Var(initialize = 400/1366   , within = pyo.NonNegativeReals, bounds = (10**-6,100)    )
     m.voltCellPair             = pyo.Var(initialize = 0.3        , within = pyo.NonNegativeReals, bounds = (0,10)          )
     m.concConcIn               = pyo.Var(initialize = 100        , within = pyo.NonNegativeReals, bounds = (0    , 5000 )  )
-    m.concConcInPrime          = pyo.Var(initialize = 0          , within = pyo.NonNegativeReals, bounds = (0    , 10**10) )
+    m.concConcInPrime          = pyo.Var(initialize = 0          , within = pyo.NonNegativeReals, bounds = (0    , 10**5) )
     m.resConcentrate           = pyo.Var(initialize = 10**-5     , within = pyo.NonNegativeReals, bounds = (10**-8,1)      )
     m.resDilute                = pyo.Var(initialize = 10**-5     , within = pyo.NonNegativeReals, bounds = (10**-8,1)      )
     m.voltNonOhmicCEM          = pyo.Var(initialize = 10**-2     , within = pyo.NonNegativeReals, bounds = (10**-7,1)      )
